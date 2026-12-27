@@ -46,3 +46,17 @@ Il prototipo è composto da due livelli principali che comunicano in modo bidire
 - **Telemetria (Arduino → PC, ogni 2 s):**
   ```text
   <temperatura>,<umidità>,<soglia>,<stato_attuatore>
+
+## Gateway MQTT (Estensione IoT)
+
+Lo script `mqtt_gateway.py` estende il progetto verso un'architettura IoT, pubblicando la telemetria in formato JSON e ricevendo comandi remoti tramite il broker pubblico `test.mosquitto.org` (porta `1883`).
+
+### Installazione e avvio
+* Installazione dipendenza: `pip install paho-mqtt`
+* Avvio gateway: `python mqtt_gateway.py`
+
+### Topic MQTT
+* **Telemetria (PUB):** `pierfrancesco/tesi/termostato/telemetria`  
+  Esempio JSON: `{"temperatura": 26.8, "umidita": 44.9, "soglia": 25.0, "attuatore": "ON"}`
+* **Comandi (SUB):** `pierfrancesco/tesi/termostato/comandi`  
+  Esempio comando: `SET:27.5`
